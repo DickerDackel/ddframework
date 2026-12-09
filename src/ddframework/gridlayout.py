@@ -50,7 +50,7 @@ class GridLayout:
     def __post_init__(self):
         self.cell_w = (self.canvas.width - 2 * self.margin_x) / self.cells_x
         self.cell_h = (self.canvas.height - 2 * self.margin_y) / self.cells_y
-        self.grid = self.canvas.inflate(-2 * self.margin_x, -2 * self.margin_y)
+        self.layout = self.canvas.inflate(-2 * self.margin_x, -2 * self.margin_y)
 
     def __getattr__(self, name):
         if name in {'x', 'y', 'top', 'left', 'bottom', 'right', 'topleft',
