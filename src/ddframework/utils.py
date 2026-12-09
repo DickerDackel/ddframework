@@ -53,7 +53,7 @@ def xpath(dict_: dict, path: str, early=False):
     for k in path.split('.'):
         try:
             res = res[k]
-        except TypeError, KeyError:
+        except (TypeError, KeyError):
             if early: return res
             raise
 
