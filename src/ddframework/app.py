@@ -38,12 +38,12 @@ def _coordinates_from_window(viewport, scale, p):
 
 
 class StackPermissions(IntEnum):
-    NONE = 0
-    UPDATE = 1
-    DRAW = 2
-    EVENTS = 4
-    DRUPDATE = 3
-    ALL = 7
+    NONE     = 0b00000000
+    UPDATE   = 0b00000001
+    DRAW     = 0b00000010
+    EVENTS   = 0b00000100
+    DRUPDATE = 0b00001000
+    ALL      = 0b11111111
 
 
 class StateExit(Exception):
