@@ -173,6 +173,9 @@ class App:
         self.keys = pygame.key.get_pressed()
 
         for e in pygame.event.get():
+            if e.type == pygame.QUIT:
+                raise StateExit(-1)
+
             states = (entry.state
                       for i, entry in enumerate(self.state_stack[:-1])
                       if self.state_stack[i + 1].passthrough & StackPermissions.EVENTS)
@@ -220,7 +223,7 @@ class App:
         return state in [_.state for _ in self.state_stack[:-1]]
 
     def transition(self, result: tuple[Any] | int | None) -> None:
-        # If the GameState raises StateExit(nn < 0):
+        # If the GameState raises StateExit(nn < 0) (happens in statemachine):
         #   Pop
         #   If stack is empty, return
         # If the Gamestate raises StateExit(None), it's the same as using
