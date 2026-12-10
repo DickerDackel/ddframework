@@ -112,8 +112,6 @@ class StateMachine:
         node = entry if entry is not None else self.root
         followup_idx = 0
         while True:
-            # If the current node is None, terminate
-
             followup_idx = yield node
             # yield from a next returns None
             if followup_idx is None:
@@ -126,10 +124,11 @@ class StateMachine:
             except IndexError:
                 raise OpenGraph(node, followup_idx, self.states[node]) from IndexError
 
-            if next_node is not None and next_node not in self.states:
-                raise OpenGraph((node, next_node))
-            elif next_node is None:
+            if next_node is None:
                 break
+
+            if next_node not in self.states:
+                raise OpenGraph((node, next_node))
 
             node = next_node
 
