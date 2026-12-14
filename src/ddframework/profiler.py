@@ -44,7 +44,8 @@ class Profiler(UserDict):
     Profiler and stat storage class.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
         def factory() -> dict:
             return {"avg": 0.0, "min": 0.0, "max": 0.0, "sma": 0.0, "latest":
                     0.0, "acc": deque([], maxlen=ACCUMULATE_LIMIT)}
