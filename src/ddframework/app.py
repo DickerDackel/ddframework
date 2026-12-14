@@ -60,10 +60,11 @@ class GameState(ABC):
     def restart(self, from_state: 'GameState', result: Any) -> None:
         pass
 
-    def dispatch_event(self, e: pygame.event.Event) -> None:
-        if (e.type == pygame.QUIT
-                or e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
-            raise StateExit(None)
+    def dispatch_events(self, events: list[pygame.event.Event]) -> None:
+        for e in events:
+            if (e.type == pygame.QUIT
+                    or e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
+                raise StateExit(None)
 
     @abstractmethod
     def update(self, dt: float) -> None:
@@ -172,17 +173,19 @@ class App:
         self.mouse = self.coordinates_from_window(pygame.mouse.get_pos())
         self.keys = pygame.key.get_pressed()
 
-        for e in pygame.event.get():
+        events = pygame.event.get()
+        for e in events:
             if e.type == pygame.QUIT:
                 raise StateExit(-1)
 
-            states = (entry.state
-                      for i, entry in enumerate(self.state_stack[:-1])
-                      if self.state_stack[i + 1].passthrough & StackPermissions.EVENTS)
-            for state in states:
-                state.dispatch_event(e)
+        states = (entry.state
+                  for i, entry in enumerate(self.state_stack[:-1])
+                  if self.state_stack[i + 1].passthrough & StackPermissions.EVENTS)
 
-            self.state_stack[-1].state.dispatch_event(e)
+        for state in states:
+            state.dispatch_events(events)
+
+        self.state_stack[-1].state.dispatch_events(events)
 
         self.broker.tick()
 
